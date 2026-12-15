@@ -1,0 +1,138 @@
+{
+    "case": "spellout-edge",
+    "upstream": "csgt/utils",
+    "version": "v10.1.1",
+    "php": "8.3.37",
+    "output": [
+        {
+            "input": [
+                ""
+            ],
+            "error": "TypeError"
+        },
+        {
+            "input": [
+                "abc"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "input": [
+                "-5"
+            ],
+            "output": "menos cinco"
+        },
+        {
+            "input": [
+                "-1"
+            ],
+            "output": "menos uno"
+        },
+        {
+            "input": [
+                "1e3"
+            ],
+            "output": "mil"
+        },
+        {
+            "input": [
+                " 5"
+            ],
+            "output": "cinco"
+        },
+        {
+            "input": [
+                "5 "
+            ],
+            "output": "cinco"
+        },
+        {
+            "input": [
+                "0x1A"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "input": [
+                "-0.5"
+            ],
+            "output": "cero con cincuenta"
+        },
+        {
+            "input": [
+                "1.5e2"
+            ],
+            "output": "un con quinientos"
+        },
+        {
+            "input": [
+                "12."
+            ],
+            "output": "doce con cero"
+        },
+        {
+            "input": [
+                "150,75",
+                null,
+                2,
+                "."
+            ],
+            "error": "TypeError"
+        },
+        {
+            "input": [
+                "150.75",
+                null,
+                2,
+                ",",
+                "y"
+            ],
+            "output": "ciento cincuenta coma siete cinco"
+        },
+        {
+            "input": [
+                ".5"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "input": [
+                "5."
+            ],
+            "output": "cinco con cero"
+        },
+        {
+            "input": [
+                "5",
+                "EUR"
+            ],
+            "error": "ErrorException"
+        },
+        {
+            "input": [
+                "5",
+                ""
+            ],
+            "output": "cinco"
+        },
+        {
+            "input": [
+                "-1",
+                "Q"
+            ],
+            "output": "menos uno QUETZALES"
+        },
+        {
+            "input": [
+                "9999999999999999"
+            ],
+            "output": "nueve mil nove­cientos noventa y nueve billones nove­cientos noventa y nueve mil nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil novecientos noventa y nueve"
+        },
+        {
+            "input": [
+                "1000000000000000000000"
+            ],
+            "output": "mil millones billones cero"
+        }
+    ]
+}

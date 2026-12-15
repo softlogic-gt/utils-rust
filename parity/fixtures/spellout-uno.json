@@ -1,0 +1,124 @@
+{
+    "case": "spellout-uno",
+    "upstream": "csgt/utils",
+    "version": "v10.1.1",
+    "php": "8.3.37",
+    "output": [
+        {
+            "input": [
+                "1"
+            ],
+            "output": "un"
+        },
+        {
+            "input": [
+                "01"
+            ],
+            "output": "un"
+        },
+        {
+            "input": [
+                "1.0"
+            ],
+            "output": "un con cero cero"
+        },
+        {
+            "input": [
+                "1.5"
+            ],
+            "output": "un con cincuenta"
+        },
+        {
+            "input": [
+                "21"
+            ],
+            "output": "veintiuno"
+        },
+        {
+            "input": [
+                "31"
+            ],
+            "output": "treinta y uno"
+        },
+        {
+            "input": [
+                "101"
+            ],
+            "output": "ciento uno"
+        },
+        {
+            "input": [
+                "1001"
+            ],
+            "output": "mil uno"
+        },
+        {
+            "input": [
+                "1000001"
+            ],
+            "output": "un millón uno"
+        },
+        {
+            "input": [
+                "21000000"
+            ],
+            "output": "veintiún millones"
+        },
+        {
+            "input": [
+                "1",
+                "Q"
+            ],
+            "output": "un QUETZAL"
+        },
+        {
+            "input": [
+                "01",
+                "Q"
+            ],
+            "output": "un QUETZAL"
+        },
+        {
+            "input": [
+                "1.5",
+                "Q"
+            ],
+            "output": "un QUETZAL con cincuenta"
+        },
+        {
+            "input": [
+                "21",
+                "Q"
+            ],
+            "output": "veintiuno QUETZALES"
+        },
+        {
+            "input": [
+                "101",
+                "Q"
+            ],
+            "output": "ciento uno QUETZALES"
+        },
+        {
+            "input": [
+                "1",
+                "GTQ"
+            ],
+            "output": "un QUETZAL"
+        },
+        {
+            "input": [
+                "1",
+                "US$"
+            ],
+            "output": "un DÓLAR"
+        },
+        {
+            "input": [
+                "1.00",
+                "US$"
+            ],
+            "output": "un DÓLAR con cero cero cero"
+        }
+    ]
+}

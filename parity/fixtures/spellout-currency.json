@@ -1,0 +1,155 @@
+{
+    "case": "spellout-currency",
+    "upstream": "csgt/utils",
+    "version": "v10.1.1",
+    "php": "8.3.37",
+    "output": [
+        {
+            "input": [
+                "0",
+                "Q"
+            ],
+            "output": "cero QUETZALES"
+        },
+        {
+            "input": [
+                "1",
+                "Q"
+            ],
+            "output": "un QUETZAL"
+        },
+        {
+            "input": [
+                "2",
+                "Q"
+            ],
+            "output": "dos QUETZALES"
+        },
+        {
+            "input": [
+                "150.75",
+                "Q"
+            ],
+            "output": "ciento cincuenta QUETZALES con setenta y cinco"
+        },
+        {
+            "input": [
+                "1000000",
+                "Q"
+            ],
+            "output": "un millón QUETZALES"
+        },
+        {
+            "input": [
+                "1.99",
+                "Q"
+            ],
+            "output": "un QUETZAL con noventa y nueve"
+        },
+        {
+            "input": [
+                "0.5",
+                "Q"
+            ],
+            "output": "cero QUETZALES con cincuenta"
+        },
+        {
+            "input": [
+                "0",
+                "GTQ"
+            ],
+            "output": "cero QUETZALES"
+        },
+        {
+            "input": [
+                "1",
+                "GTQ"
+            ],
+            "output": "un QUETZAL"
+        },
+        {
+            "input": [
+                "2",
+                "GTQ"
+            ],
+            "output": "dos QUETZALES"
+        },
+        {
+            "input": [
+                "150.75",
+                "GTQ"
+            ],
+            "output": "ciento cincuenta QUETZALES con setenta y cinco"
+        },
+        {
+            "input": [
+                "1000000",
+                "GTQ"
+            ],
+            "output": "un millón QUETZALES"
+        },
+        {
+            "input": [
+                "1.99",
+                "GTQ"
+            ],
+            "output": "un QUETZAL con noventa y nueve"
+        },
+        {
+            "input": [
+                "0.5",
+                "GTQ"
+            ],
+            "output": "cero QUETZALES con cincuenta"
+        },
+        {
+            "input": [
+                "0",
+                "US$"
+            ],
+            "output": "cero DÓLARES"
+        },
+        {
+            "input": [
+                "1",
+                "US$"
+            ],
+            "output": "un DÓLAR"
+        },
+        {
+            "input": [
+                "2",
+                "US$"
+            ],
+            "output": "dos DÓLARES"
+        },
+        {
+            "input": [
+                "150.75",
+                "US$"
+            ],
+            "output": "ciento cincuenta DÓLARES con setenta y cinco"
+        },
+        {
+            "input": [
+                "1000000",
+                "US$"
+            ],
+            "output": "un millón DÓLARES"
+        },
+        {
+            "input": [
+                "1.99",
+                "US$"
+            ],
+            "output": "un DÓLAR con noventa y nueve"
+        },
+        {
+            "input": [
+                "0.5",
+                "US$"
+            ],
+            "output": "cero DÓLARES con cincuenta"
+        }
+    ]
+}

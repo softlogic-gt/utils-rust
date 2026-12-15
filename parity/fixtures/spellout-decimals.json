@@ -1,0 +1,187 @@
+{
+    "case": "spellout-decimals",
+    "upstream": "csgt/utils",
+    "version": "v10.1.1",
+    "php": "8.3.37",
+    "output": [
+        {
+            "input": [
+                "150.75"
+            ],
+            "output": "ciento cincuenta con setenta y cinco"
+        },
+        {
+            "input": [
+                "150.5"
+            ],
+            "output": "ciento cincuenta con cincuenta"
+        },
+        {
+            "input": [
+                "150.05"
+            ],
+            "output": "ciento cincuenta con cero cinco"
+        },
+        {
+            "input": [
+                "150.005"
+            ],
+            "output": "ciento cincuenta con cero cero cinco"
+        },
+        {
+            "input": [
+                "150.000"
+            ],
+            "output": "ciento cincuenta con cero cero cero cero"
+        },
+        {
+            "input": [
+                "150.0"
+            ],
+            "output": "ciento cincuenta con cero cero"
+        },
+        {
+            "input": [
+                "150.00"
+            ],
+            "output": "ciento cincuenta con cero cero cero"
+        },
+        {
+            "input": [
+                "150.123"
+            ],
+            "output": "ciento cincuenta con ciento veintitrés"
+        },
+        {
+            "input": [
+                "150.1234"
+            ],
+            "output": "ciento cincuenta con mil doscientos treinta y cuatro"
+        },
+        {
+            "input": [
+                "0.5"
+            ],
+            "output": "cero con cincuenta"
+        },
+        {
+            "input": [
+                "0.05"
+            ],
+            "output": "cero con cero cinco"
+        },
+        {
+            "input": [
+                "0.50"
+            ],
+            "output": "cero con cincuenta"
+        },
+        {
+            "input": [
+                "12.007"
+            ],
+            "output": "doce con cero cero siete"
+        },
+        {
+            "input": [
+                "12.7"
+            ],
+            "output": "doce con setenta"
+        },
+        {
+            "input": [
+                "12.70"
+            ],
+            "output": "doce con setenta"
+        },
+        {
+            "input": [
+                "5.0001"
+            ],
+            "output": "cinco con cero cero cero uno"
+        },
+        {
+            "input": [
+                "150.5",
+                null,
+                0
+            ],
+            "output": "ciento cincuenta"
+        },
+        {
+            "input": [
+                "150.75",
+                null,
+                1
+            ],
+            "output": "ciento cincuenta con setenta y cinco"
+        },
+        {
+            "input": [
+                "150.5",
+                null,
+                4
+            ],
+            "output": "ciento cincuenta con cinco mil"
+        },
+        {
+            "input": [
+                "150.5",
+                null,
+                3
+            ],
+            "output": "ciento cincuenta con quinientos"
+        },
+        {
+            "input": [
+                "150.07",
+                null,
+                4
+            ],
+            "output": "ciento cincuenta con cero setecientos"
+        },
+        {
+            "input": [
+                "150.75",
+                null,
+                2,
+                ".",
+                "y"
+            ],
+            "output": "ciento cincuenta y setenta y cinco"
+        },
+        {
+            "input": [
+                "150,75",
+                null,
+                2,
+                ",",
+                "y"
+            ],
+            "output": "ciento cincuenta y setenta y cinco"
+        },
+        {
+            "input": [
+                "1.2.3"
+            ],
+            "output": "un con veinte"
+        },
+        {
+            "input": [
+                "150.75",
+                "Q",
+                2,
+                ".",
+                "con"
+            ],
+            "output": "ciento cincuenta QUETZALES con setenta y cinco"
+        },
+        {
+            "input": [
+                "1.75",
+                "US$"
+            ],
+            "output": "un DÓLAR con setenta y cinco"
+        }
+    ]
+}

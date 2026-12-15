@@ -1,0 +1,428 @@
+{
+    "case": "spellout-scales",
+    "upstream": "csgt/utils",
+    "version": "v10.1.1",
+    "php": "8.3.37",
+    "output": [
+        {
+            "input": "1000",
+            "output": "mil"
+        },
+        {
+            "input": "1000000",
+            "output": "un millón"
+        },
+        {
+            "input": "1000000000",
+            "output": "mil millones"
+        },
+        {
+            "input": "1000000000000",
+            "output": "un billón"
+        },
+        {
+            "input": "1000000000000000",
+            "output": "mil billones"
+        },
+        {
+            "input": "2000",
+            "output": "dos mil"
+        },
+        {
+            "input": "2000000",
+            "output": "dos millones"
+        },
+        {
+            "input": "2000000000",
+            "output": "dos mil millones"
+        },
+        {
+            "input": "2000000000000",
+            "output": "dos billones"
+        },
+        {
+            "input": "2000000000000000",
+            "output": "dos mil billones"
+        },
+        {
+            "input": "21000",
+            "output": "veintiún mil"
+        },
+        {
+            "input": "21000000",
+            "output": "veintiún millones"
+        },
+        {
+            "input": "21000000000",
+            "output": "veintiún mil millones"
+        },
+        {
+            "input": "21000000000000",
+            "output": "veintiún billones"
+        },
+        {
+            "input": "21000000000000000",
+            "output": "veintiún mil billones"
+        },
+        {
+            "input": "31000",
+            "output": "treinta y un mil"
+        },
+        {
+            "input": "31000000",
+            "output": "treinta y un millones"
+        },
+        {
+            "input": "31000000000",
+            "output": "treinta y un mil millones"
+        },
+        {
+            "input": "31000000000000",
+            "output": "treinta y un billones"
+        },
+        {
+            "input": "31000000000000000",
+            "output": "treinta y un mil billones"
+        },
+        {
+            "input": "101000",
+            "output": "ciento un mil"
+        },
+        {
+            "input": "101000000",
+            "output": "ciento un millones"
+        },
+        {
+            "input": "101000000000",
+            "output": "ciento un mil millones"
+        },
+        {
+            "input": "101000000000000",
+            "output": "ciento un billones"
+        },
+        {
+            "input": "101000000000000000",
+            "output": "ciento un mil billones"
+        },
+        {
+            "input": "121000",
+            "output": "ciento veintiún mil"
+        },
+        {
+            "input": "121000000",
+            "output": "ciento veintiún millones"
+        },
+        {
+            "input": "121000000000",
+            "output": "ciento veintiún mil millones"
+        },
+        {
+            "input": "121000000000000",
+            "output": "ciento veintiún billones"
+        },
+        {
+            "input": "121000000000000000",
+            "output": "ciento veintiún mil billones"
+        },
+        {
+            "input": "100000",
+            "output": "cien mil"
+        },
+        {
+            "input": "100000000",
+            "output": "cien millones"
+        },
+        {
+            "input": "100000000000",
+            "output": "cien mil millones"
+        },
+        {
+            "input": "100000000000000",
+            "output": "cien billones"
+        },
+        {
+            "input": "100000000000000000",
+            "output": "cien mil billones"
+        },
+        {
+            "input": "200000",
+            "output": "doscientos mil"
+        },
+        {
+            "input": "200000000",
+            "output": "doscientos millones"
+        },
+        {
+            "input": "200000000000",
+            "output": "doscientos mil millones"
+        },
+        {
+            "input": "200000000000000",
+            "output": "doscientos billones"
+        },
+        {
+            "input": "200000000000000000",
+            "output": "doscientos mil billones"
+        },
+        {
+            "input": "300000",
+            "output": "trescientos mil"
+        },
+        {
+            "input": "300000000",
+            "output": "trescientos millones"
+        },
+        {
+            "input": "300000000000",
+            "output": "trescientos mil millones"
+        },
+        {
+            "input": "300000000000000",
+            "output": "trescientos billones"
+        },
+        {
+            "input": "300000000000000000",
+            "output": "trescientos mil billones"
+        },
+        {
+            "input": "400000",
+            "output": "cuatrocientos mil"
+        },
+        {
+            "input": "400000000",
+            "output": "cuatrocientos millones"
+        },
+        {
+            "input": "400000000000",
+            "output": "cuatrocientos mil millones"
+        },
+        {
+            "input": "400000000000000",
+            "output": "cuatrocientos billones"
+        },
+        {
+            "input": "400000000000000000",
+            "output": "cuatrocientos mil billones"
+        },
+        {
+            "input": "500000",
+            "output": "quinientos mil"
+        },
+        {
+            "input": "500000000",
+            "output": "quinientos millones"
+        },
+        {
+            "input": "500000000000",
+            "output": "quinientos mil millones"
+        },
+        {
+            "input": "500000000000000",
+            "output": "quinientos billones"
+        },
+        {
+            "input": "500000000000000000",
+            "output": "quinientos mil billones"
+        },
+        {
+            "input": "600000",
+            "output": "seis­cientos mil"
+        },
+        {
+            "input": "600000000",
+            "output": "seis­cientos millones"
+        },
+        {
+            "input": "600000000000",
+            "output": "seis­cientos mil millones"
+        },
+        {
+            "input": "600000000000000",
+            "output": "seis­cientos billones"
+        },
+        {
+            "input": "600000000000000000",
+            "output": "seis­cientos mil billones"
+        },
+        {
+            "input": "700000",
+            "output": "sete­cientos mil"
+        },
+        {
+            "input": "700000000",
+            "output": "sete­cientos millones"
+        },
+        {
+            "input": "700000000000",
+            "output": "sete­cientos mil millones"
+        },
+        {
+            "input": "700000000000000",
+            "output": "sete­cientos billones"
+        },
+        {
+            "input": "700000000000000000",
+            "output": "sete­cientos mil billones"
+        },
+        {
+            "input": "800000",
+            "output": "ocho­cientos mil"
+        },
+        {
+            "input": "800000000",
+            "output": "ocho­cientos millones"
+        },
+        {
+            "input": "800000000000",
+            "output": "ocho­cientos mil millones"
+        },
+        {
+            "input": "800000000000000",
+            "output": "ocho­cientos billones"
+        },
+        {
+            "input": "800000000000000000",
+            "output": "ocho­cientos mil billones"
+        },
+        {
+            "input": "900000",
+            "output": "nove­cientos mil"
+        },
+        {
+            "input": "900000000",
+            "output": "nove­cientos millones"
+        },
+        {
+            "input": "900000000000",
+            "output": "nove­cientos mil millones"
+        },
+        {
+            "input": "900000000000000",
+            "output": "nove­cientos billones"
+        },
+        {
+            "input": "900000000000000000",
+            "output": "nove­cientos mil billones"
+        },
+        {
+            "input": "901000",
+            "output": "nove­cientos un mil"
+        },
+        {
+            "input": "901000000",
+            "output": "nove­cientos un millones"
+        },
+        {
+            "input": "901000000000",
+            "output": "nove­cientos un mil millones"
+        },
+        {
+            "input": "901000000000000",
+            "output": "nove­cientos un billones"
+        },
+        {
+            "input": "901000000000000000",
+            "output": "nove­cientos un mil billones"
+        },
+        {
+            "input": "999000",
+            "output": "nove­cientos noventa y nueve mil"
+        },
+        {
+            "input": "999000000",
+            "output": "nove­cientos noventa y nueve millones"
+        },
+        {
+            "input": "999000000000",
+            "output": "nove­cientos noventa y nueve mil millones"
+        },
+        {
+            "input": "999000000000000",
+            "output": "nove­cientos noventa y nueve billones"
+        },
+        {
+            "input": "999000000000000000",
+            "output": "nove­cientos noventa y nueve mil billones"
+        },
+        {
+            "input": "1000000000000000000",
+            "output": "1.000.000.000.000.000.000"
+        },
+        {
+            "input": "1001000",
+            "output": "un millón mil"
+        },
+        {
+            "input": "1001000000",
+            "output": "mil un millones"
+        },
+        {
+            "input": "1001000000000",
+            "output": "un billón mil millones"
+        },
+        {
+            "input": "1001000000000000",
+            "output": "mil un billones"
+        },
+        {
+            "input": "1001000000000000000",
+            "output": "1.001.000.000.000.000.000"
+        },
+        {
+            "input": "999999000",
+            "output": "nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil"
+        },
+        {
+            "input": "999999000000",
+            "output": "nove­cientos noventa y nueve mil nove­cientos noventa y nueve millones"
+        },
+        {
+            "input": "999999000000000",
+            "output": "nove­cientos noventa y nueve billones nove­cientos noventa y nueve mil millones"
+        },
+        {
+            "input": "999999000000000000",
+            "output": "nove­cientos noventa y nueve mil nove­cientos noventa y nueve billones"
+        },
+        {
+            "input": "999999000000000000000",
+            "output": "nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil billones treinta y dos mil setecientos sesenta y ocho"
+        },
+        {
+            "input": "1100",
+            "output": "mil cien"
+        },
+        {
+            "input": "1500",
+            "output": "mil quinientos"
+        },
+        {
+            "input": "1999",
+            "output": "mil novecientos noventa y nueve"
+        },
+        {
+            "input": "1000001000",
+            "output": "mil millones mil"
+        },
+        {
+            "input": "1000000001",
+            "output": "mil millones uno"
+        },
+        {
+            "input": "1000000000001",
+            "output": "un billón uno"
+        },
+        {
+            "input": "999999999999999",
+            "output": "nove­cientos noventa y nueve billones nove­cientos noventa y nueve mil nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil novecientos noventa y nueve"
+        },
+        {
+            "input": "999999999999999999",
+            "output": "nove­cientos noventa y nueve mil nove­cientos noventa y nueve billones nove­cientos noventa y nueve mil nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil novecientos noventa y nueve"
+        },
+        {
+            "input": "12345678901234",
+            "output": "doce billones trescientos cuarenta y cinco mil seis­cientos setenta y ocho millones nove­cientos un mil doscientos treinta y cuatro"
+        }
+    ]
+}

@@ -1,0 +1,212 @@
+{
+    "case": "spellout-integers",
+    "upstream": "csgt/utils",
+    "version": "v10.1.1",
+    "php": "8.3.37",
+    "output": [
+        {
+            "input": "0",
+            "output": "cero"
+        },
+        {
+            "input": "1",
+            "output": "un"
+        },
+        {
+            "input": "2",
+            "output": "dos"
+        },
+        {
+            "input": "9",
+            "output": "nueve"
+        },
+        {
+            "input": "10",
+            "output": "diez"
+        },
+        {
+            "input": "11",
+            "output": "once"
+        },
+        {
+            "input": "15",
+            "output": "quince"
+        },
+        {
+            "input": "16",
+            "output": "dieciséis"
+        },
+        {
+            "input": "19",
+            "output": "diecinueve"
+        },
+        {
+            "input": "20",
+            "output": "veinte"
+        },
+        {
+            "input": "21",
+            "output": "veintiuno"
+        },
+        {
+            "input": "22",
+            "output": "veintidós"
+        },
+        {
+            "input": "23",
+            "output": "veintitrés"
+        },
+        {
+            "input": "26",
+            "output": "veintiséis"
+        },
+        {
+            "input": "29",
+            "output": "veintinueve"
+        },
+        {
+            "input": "30",
+            "output": "treinta"
+        },
+        {
+            "input": "31",
+            "output": "treinta y uno"
+        },
+        {
+            "input": "41",
+            "output": "cuarenta y uno"
+        },
+        {
+            "input": "99",
+            "output": "noventa y nueve"
+        },
+        {
+            "input": "100",
+            "output": "cien"
+        },
+        {
+            "input": "101",
+            "output": "ciento uno"
+        },
+        {
+            "input": "115",
+            "output": "ciento quince"
+        },
+        {
+            "input": "121",
+            "output": "ciento veintiuno"
+        },
+        {
+            "input": "200",
+            "output": "doscientos"
+        },
+        {
+            "input": "300",
+            "output": "trescientos"
+        },
+        {
+            "input": "500",
+            "output": "quinientos"
+        },
+        {
+            "input": "700",
+            "output": "setecientos"
+        },
+        {
+            "input": "900",
+            "output": "novecientos"
+        },
+        {
+            "input": "999",
+            "output": "novecientos noventa y nueve"
+        },
+        {
+            "input": "1000",
+            "output": "mil"
+        },
+        {
+            "input": "1001",
+            "output": "mil uno"
+        },
+        {
+            "input": "1021",
+            "output": "mil veintiuno"
+        },
+        {
+            "input": "1100",
+            "output": "mil cien"
+        },
+        {
+            "input": "2000",
+            "output": "dos mil"
+        },
+        {
+            "input": "2021",
+            "output": "dos mil veintiuno"
+        },
+        {
+            "input": "10000",
+            "output": "diez mil"
+        },
+        {
+            "input": "21000",
+            "output": "veintiún mil"
+        },
+        {
+            "input": "31000",
+            "output": "treinta y un mil"
+        },
+        {
+            "input": "100000",
+            "output": "cien mil"
+        },
+        {
+            "input": "101000",
+            "output": "ciento un mil"
+        },
+        {
+            "input": "999999",
+            "output": "nove­cientos noventa y nueve mil novecientos noventa y nueve"
+        },
+        {
+            "input": "1000000",
+            "output": "un millón"
+        },
+        {
+            "input": "1000001",
+            "output": "un millón uno"
+        },
+        {
+            "input": "2000000",
+            "output": "dos millones"
+        },
+        {
+            "input": "21000000",
+            "output": "veintiún millones"
+        },
+        {
+            "input": "121000000",
+            "output": "ciento veintiún millones"
+        },
+        {
+            "input": "999999999",
+            "output": "nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil novecientos noventa y nueve"
+        },
+        {
+            "input": "1000000000",
+            "output": "mil millones"
+        },
+        {
+            "input": "2000000000",
+            "output": "dos mil millones"
+        },
+        {
+            "input": "1000000000000",
+            "output": "un billón"
+        },
+        {
+            "input": "999999999999",
+            "output": "nove­cientos noventa y nueve mil nove­cientos noventa y nueve millones nove­cientos noventa y nueve mil novecientos noventa y nueve"
+        }
+    ]
+}

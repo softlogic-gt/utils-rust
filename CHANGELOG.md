@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to this package are documented here. Versions follow the `laravel-rust` minor they support (`0.3.x` ↔ `laravel-rust 0.3`).
+
+## Unreleased
+
+- Repository created from the csgt package template.
+- Add `spell_out`, `SpellOutOptions`, `Currency`, `SpellOutError`, `UnknownCurrency`: Spanish number spell-out written by hand, parity with `Utils::numberSpellout()` ([ADR 0002](docs/decisions/0002-parse-amounts-strictly.md)).
+- Add `human_to_mysql_date` and `mysql_to_human_date`, returning `Option` instead of PHP's sentinel strings, which stay as `HUMAN_TO_MYSQL_FAILURE` and `MYSQL_TO_HUMAN_FAILURE` ([ADR 0003](docs/decisions/0003-dates-return-option.md)). Dates and times that do not exist are `None` instead of Carbon's rollover ([ADR 0005](docs/decisions/0005-reject-impossible-dates.md)).
+- `spell_out` never emits ICU's soft hyphen (U+00AD) ([ADR 0006](docs/decisions/0006-strip-icu-soft-hyphen.md)).
+- Add `exchange_rate` and `exchange_rate_at` behind feature `banguat` (`reqwest`, `quick-xml`); it returns `0.0` on any failure ([ADR 0004](docs/decisions/0004-exchange-rate-over-https.md)).
+- Parity harness runs in a `php:8.3-cli` image with `intl` (`parity/Dockerfile`); 11 parity cases.
+- CI also lints, tests and measures coverage with `--features banguat`.
