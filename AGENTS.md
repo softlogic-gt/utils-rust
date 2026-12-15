@@ -25,3 +25,7 @@ Shared utilities and project setup for CSGT apps. It ports [`csgt/utils`](https:
 - Write direct, idiomatic Rust: clear domain names, short functions, no speculative abstractions. Comments only for a non-obvious *why*.
 - Keep the crate usable on its own. Integration with another `csgt-*` package goes behind a Cargo feature, and the trait it needs is defined by the package that consumes it.
 - Do not add dependencies without a reason recorded in the change description.
+
+## Branches
+
+Work on `develop`: every commit and push goes there. `main` changes only through a pull request from `develop`; never push to `main`.
