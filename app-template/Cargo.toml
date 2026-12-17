@@ -10,6 +10,11 @@ publish = false
 name = "app"
 
 [dependencies]
+# The CSGT packages: git dependencies on `main`, which the meta workspace patches to local checkouts.
+csgt-auth = { git = "https://github.com/softlogic-gt/ui-rust", branch = "main" }
+csgt-cancerbero = { git = "https://github.com/softlogic-gt/cancerbero-rust", branch = "main", features = ["menu", "crud"] }
+csgt-crud = { git = "https://github.com/softlogic-gt/crud-rust", branch = "main" }
+csgt-utils = { git = "https://github.com/softlogic-gt/utils-rust", branch = "main", features = ["admin"] }
 laravel-rust = { version = "0.3", default-features = false, features = ["minijinja", "database-mysql"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
