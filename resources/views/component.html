@@ -1,0 +1,8 @@
+{#- One admin screen: a Vue component that loads its own data as JSON, so no record value is ever printed here (docs/decisions/0003). -#}
+{% extends layout %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block breadcrumb %}{{ breadcrumb|safe }}{% endblock %}
+{% block content %}
+<{{ component }} v-bind='{{ props|tojson }}'></{{ component }}>
+{% endblock %}

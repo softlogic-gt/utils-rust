@@ -1,6 +1,8 @@
 //! Spanish number spell-out, date conversions and the Banguat exchange rate for CSGT apps.
 //!
 //! Port of the pure helpers of `csgt/utils` `v10.1.1` (`Csgt\Utils\Utils`).
+#[cfg(feature = "admin")]
+pub mod admin;
 #[cfg(feature = "banguat")]
 mod banguat;
 mod dates;

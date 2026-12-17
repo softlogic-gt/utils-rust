@@ -2,11 +2,11 @@
 
 Shared utilities and project setup for CSGT apps.
 
-This repository ports [`csgt/utils`](https://github.com/csgt/utils) `v10.1.1` to [Laravel for Rust](https://laravel.com/rust). The Rust crate provides Spanish number spell-out, date conversions, and the Banguat exchange rate.
+This repository ports [`csgt/utils`](https://github.com/csgt/utils) `v10.1.1` to [Laravel for Rust](https://laravel.com/rust). The Rust crate provides Spanish number spell-out, date conversions, the Banguat exchange rate, and (feature `admin`) the Users, Roles and Profile screens.
 
 ## Start a CSGT project
 
-Use [`app-template/`](app-template/README.md) as the app root. It contains the Laravel for Rust skeleton adapted for MySQL, Vue, Bootstrap, and the CSGT sidebar. Project setup and the shared Users, Roles, and Profile screens are tracked in [the parity guide](docs/parity.md).
+Use [`app-template/`](app-template/README.md) as the app root. It contains the Laravel for Rust skeleton adapted for MySQL, Vue, Bootstrap, and the CSGT sidebar. The shared Users, Roles, and Profile screens are the `admin` feature (see [docs/usage.md](docs/usage.md)); project setup is tracked in [the parity guide](docs/parity.md).
 
 ## Install the helpers
 

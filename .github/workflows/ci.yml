@@ -2,7 +2,7 @@ name: CI
 
 on:
     push:
-        branches: [main]
+        branches: [main, develop]
     pull_request:
 
 permissions:
@@ -25,6 +25,21 @@ jobs:
         strategy:
             matrix:
                 toolchain: [stable, '1.99']
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: password
+                    MYSQL_DATABASE: laravel
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -ppassword"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 20
+        env:
+            DATABASE_URL: mysql://root:password@127.0.0.1:3306/laravel
         steps:
             - uses: actions/checkout@v7
 
@@ -50,12 +65,14 @@ jobs:
               run: |
                   cargo clippy --all-targets -- -D warnings
                   cargo clippy --all-targets --features banguat -- -D warnings
+                  cargo clippy --all-targets --features admin -- -D warnings
 
             - name: Test
               if: matrix.toolchain != 'stable'
               run: |
                   cargo test
                   cargo test --features banguat
+                  cargo test --features admin
 
             - uses: taiki-e/install-action@v2
               if: matrix.toolchain == 'stable'
@@ -67,6 +84,7 @@ jobs:
               run: |
                   cargo llvm-cov --fail-under-lines 90
                   cargo llvm-cov --features banguat --fail-under-lines 90
+                  cargo llvm-cov --features admin --fail-under-lines 90
 
             - name: Audit dependencies
               if: matrix.toolchain == 'stable'

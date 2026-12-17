@@ -10,4 +10,5 @@ All notable changes to this package are documented here. Versions follow the `la
 - `spell_out` never emits ICU's soft hyphen (U+00AD) ([ADR 0006](docs/decisions/0006-strip-icu-soft-hyphen.md)).
 - Add `exchange_rate` and `exchange_rate_at` behind feature `banguat` (`reqwest`, `quick-xml`); it returns `0.0` on any failure ([ADR 0004](docs/decisions/0004-exchange-rate-over-https.md)).
 - Parity harness runs in a `php:8.3-cli` image with `intl` (`parity/Dockerfile`); 11 parity cases.
-- CI also lints, tests and measures coverage with `--features banguat`.
+- Add the `admin` feature: `AdminServiceProvider`, `routes::<User>` and `admin:publish`, the users, roles and profile screens of `UsersController`, `RolesController` and `ProfileController` on csgt-crud and csgt-cancerbero ([ADR 0007](docs/decisions/0007-admin-screens-follow-the-users-table.md), [ADR 0008](docs/decisions/0008-stricter-than-php-and-json-only-forms.md)). The god role and its users stay hidden from others, nobody deactivates, deletes or demotes themselves, and the profile asks for the current password.
+- CI also lints, tests and measures coverage with `--features banguat`, and with `--features admin` on a MySQL service (it passes once the crud and cancerbero `main` branches have their code).
