@@ -61,11 +61,69 @@ PHP defaults (`$aDecimals = 2`, `'.'`, `'con'`, `'/'`) are `SpellOutOptions::def
 | Any failure returns `0` (management contract) | returns `0.0` | `a_server_error_is_zero_not_an_error`, `a_soap_fault_is_zero`, `a_response_without_a_rate_is_zero`, `a_rate_that_is_not_a_number_is_zero`, `a_body_that_is_not_xml_is_zero`, `an_unreachable_service_is_zero` | done |
 | `http://` endpoint | HTTPS endpoint, `ENDPOINT` | `the_default_endpoint_is_banguats_https_service` | changed, [ADR 0004](decisions/0004-exchange-rate-over-https.md) |
 
+## Administration screens (feature `admin`)
+
+The routes are `/catalogs/users`, `/catalogs/roles` (the nine routes of a CRUD without `show`) and `/profile`. Tests are in `tests/admin_users.rs`, `tests/admin_roles.rs`, `tests/admin_profile.rs` and `tests/admin_provider.rs`.
+
+### Users
+
+| PHP | Rust | Test | Status |
+|---|---|---|---|
+| Listing: name, email, created, active, through `CrudController` | `Crud<AdminUser>` | `the_listing_hides_god_users_from_everyone_but_god` | done |
+| Listing leaves out the users that hold the god role unless the viewer is god | `users::crud` | `the_listing_hides_god_users_from_everyone_but_god` | done |
+| Buttons from `Cancerbero::crudPermissions('catalogs.users')` | `crud_permissions` | `a_user_without_the_permission_gets_401_naming_it` | done |
+| Routes guarded by the permission of the controller action | `Cancerbero::<U>::requires("catalogs.users.<action>")` on each route | `a_user_without_the_permission_gets_401_naming_it` | changed, [ADR 0007](decisions/0007-admin-screens-follow-the-users-table.md) |
+| `detail`: `{user, roles, changePassword}`; roles ordered by name, god role only for god | `{user: {name, email, active, role_ids}, roles: [{id, name}]}` | `the_form_is_a_page_that_loads_its_data_as_json` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| `create` and `edit` render `catalogs-users-edit` with `id` and `path` | `admin-users-edit` with `id` and `path` as JSON props | `the_form_is_a_page_that_loads_its_data_as_json` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Name, email and roles required; Spanish messages | `StoreUser`, `UpdateUser` | `store_validates_in_spanish` | done |
+| Email unique, ignoring the edited user | `unique(AdminUser::email, ignore = route("id"))` | `update_changes_the_password_only_when_asked` | done |
+| Password required and confirmed on create or when `changePassword` is on; hashed | `StoreUser::password`, `UpdateUser::password` | `store_creates_the_user_with_a_hashed_password_and_its_roles`, `update_changes_the_password_only_when_asked` | done |
+| The password has no length rule | the application's `password` rule (8 characters unless it registers a `PasswordRule`) | `store_validates_in_spanish` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Save in a transaction: user fields, then the roles are deleted and added again | `db::transaction`, `sync_roles` | `store_creates_the_user_with_a_hashed_password_and_its_roles` | done |
+| `Cache::flush()` after saving | `csgt_cancerbero::invalidate_menus()`, which keeps the rest of the cache | `store_creates_the_user_with_a_hashed_password_and_its_roles` | changed, cancerbero ADR 0005 |
+| A user holding the god role can be opened, saved and deleted by id by anyone with the permission | `404` for everyone but god (detail, edit, update, destroy) | `a_user_holding_the_god_role_does_not_exist_for_others` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| The god role is only hidden from the role list of non-god users | assigning it is a `422` on `role_ids` unless the caller is god | `the_god_role_is_assignable_only_by_god` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Nothing stops you from deactivating or demoting yourself | `422` on `active` or `role_ids` when you edit yourself that way | `nobody_deactivates_or_demotes_themselves` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Delete through `CrudController`, you included | `403` when you delete yourself; deleted user's roles go with it | `destroy_removes_the_user_but_never_yourself` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| A name such as `{{ 7*7 }}` | travels as JSON both ways and is never printed into the page | `a_name_with_vue_delimiters_round_trips_through_edit_and_update` | done |
+| `show` route | not routed: `detail` returns the same data | none | dropped |
+
+### Roles
+
+| PHP | Rust | Test | Status |
+|---|---|---|---|
+| Listing: name, description, number of users; god role only for god | `Crud<Role>` | `the_god_role_is_invisible_to_others_and_can_never_be_deleted` | done |
+| `detail`: the role, every module (ordered by name) with its module permissions, which ones the role holds, and the active users that have the role | `roles::detail` (three queries instead of one per module) | `the_detail_lists_every_module_permission_with_what_the_role_holds` | done |
+| Save posts the whole `modules` tree | posts `permissions`, the names of the enabled ones | `store_creates_a_role_with_the_enabled_permissions_and_invalidates_menus` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Name and description required; Spanish messages | `SaveRole` | `store_validates_in_spanish_and_rejects_unknown_permissions` | done |
+| A permission that does not exist is a database error | `422` on `permissions.<n>` | `store_validates_in_spanish_and_rejects_unknown_permissions` | changed |
+| Update deletes the role's grants and writes the enabled ones, in a transaction | `save_permissions` | `update_replaces_the_permissions` | done |
+| `Cache::flush()` after saving | `invalidate_menus()` | `update_replaces_the_permissions` | changed, cancerbero ADR 0005 |
+| The god role can be opened, saved and deleted by id | `404` for everyone but god; nobody deletes it (`403`) | `the_god_role_is_invisible_to_others_and_can_never_be_deleted` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Deleting a role with users or grants is a foreign key error | `422` while it has users; its grants go with it | `destroy_deletes_an_unused_role_and_refuses_one_with_users` | changed |
+| `RoleModule.vue` colours, select all, collapse | `RoleModule.vue` | none (Vue) | done |
+
+### Profile
+
+| PHP | Rust | Test | Status |
+|---|---|---|---|
+| `GET /profile` shows the Vue profile | `admin-profile` | `any_logged_in_user_sees_their_own_profile` | done |
+| `detail` returns the whole user as JSON | `{name, email}` | `any_logged_in_user_sees_their_own_profile` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Name required, max 255; email required, valid, max 255, unique ignoring yourself | `UpdateProfile` | `name_and_email_are_validated_and_saved` | done |
+| Password: `required|min:6`, confirmed, only when `changePassword` | the `password` rule, confirmed, only when `change_password` | `the_password_changes_only_with_the_current_one` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| Changing the password needs the current one | `current_password` | `the_password_changes_only_with_the_current_one` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| `$user->fill($request->user)` saves whatever the body names, the `id` included | saves `name`, `email` and the password of the logged-in user only | `only_the_logged_in_user_can_be_saved` | changed, [ADR 0008](decisions/0008-stricter-than-php-and-json-only-forms.md) |
+| `/profile/0/detail` | `/profile/detail` | `any_logged_in_user_sees_their_own_profile` | changed |
+| Any logged-in user, with no permission | the same: `Authenticate` only | `the_screens_are_for_logged_in_users_only` | done |
+| Translations | none in the PHP package; texts are Spanish, as the views were | none | done |
+
 ## Out of this package
 
 | PHP | Status |
 |---|---|
 | `Utils\Menu` (`menu`, `nodes`, `json`, `menuForRole`) | moved: `csgt-cancerbero`, feature `menu` (phase 3); `tree` is already in `csgt-menu` |
-| `UsersController`, `RolesController`, `ProfileController`, `GodMW`, Vue views | planned in `app-template/` (phase 6) |
+| `UsersController`, `RolesController`, `ProfileController`, their Vue views | feature `admin`, see [Administration screens](#administration-screens-feature-admin) |
+| `GodMW` (`god` middleware alias) | dropped: a route that only god may open is a permission only the god role holds (`Acl::requires(..)`), and a handler asks `Cancerbero::<User>::is_god` |
+| `InputField.vue` | dropped: no screen uses it |
 | `make:csgtci`, `make:csgtdocker`, `make:csgtdocs`, `make:csgtutils` | planned in `app-template/` (phase 8) |
 | `UtilsServiceProvider`, `Utils` facade and alias | dropped: a plain crate needs no provider; the functions are free functions |

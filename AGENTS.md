@@ -4,10 +4,10 @@ Shared utilities and project setup for CSGT apps. It ports [`csgt/utils`](https:
 
 ## Commands
 
-- Test: `cargo test`
-- Lint: `cargo clippy --all-targets -- -D warnings`
+- Test: `cargo test`; the `admin` feature needs MySQL: `DATABASE_URL=mysql://root:password@127.0.0.1:33079/laravel cargo test --features admin`
+- Lint: `cargo clippy --all-targets -- -D warnings` (also with `--features admin`)
 - Format: `cargo fmt`
-- Coverage: `cargo llvm-cov --fail-under-lines 90`
+- Coverage: `cargo llvm-cov --fail-under-lines 90` (also with `--features admin`)
 - Dependency audit: `cargo deny check`
 - Regenerate parity fixtures from the PHP package (needs Docker): `parity/run.sh`
 

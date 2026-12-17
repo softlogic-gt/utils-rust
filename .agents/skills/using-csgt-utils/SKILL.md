@@ -1,6 +1,6 @@
 ---
 name: using-csgt-utils
-description: How to use csgt-utils in a Laravel for Rust application. Spanish number spell-out, date conversions and the Banguat exchange rate for CSGT apps. Load it before writing code that touches this package.
+description: How to use csgt-utils in a Laravel for Rust application. Spanish number spell-out, date conversions, the Banguat exchange rate and the users, roles and profile screens for CSGT apps. Load it before writing code that touches this package.
 ---
 
 # Using csgt-utils
@@ -36,6 +36,15 @@ let rate: f64 = csgt_utils::exchange_rate().await;
 - Output never contains ICU's soft hyphen (U+00AD) that PHP prints in `seis-`..`nove-cientos` before `mil`/`millones`.
 - Dates and times that do not exist (`31/02/2023`, `24:00`) are `None`; PHP rolled them over.
 - Full guide: `docs/usage.md`.
+
+## Admin screens (feature `admin`)
+
+Users, roles and profile for apps with csgt-cancerbero and csgt-crud. The app registers `csgt_cancerbero::CancerberoServiceProvider`, `csgt_crud::CrudServiceProvider` and `csgt_utils::admin::AdminServiceProvider`, calls `csgt_utils::admin::routes::<User>(route)` inside `routing.web(..)`, runs `laravel admin:publish` and registers `admin-users-edit`, `admin-roles-edit` and `admin-profile` (plus csgt-crud's `crud-index`) in `resources/js/app.js`.
+
+- Permissions are `catalogs.users.*` and `catalogs.roles.*` (index, data, create, store, edit, detail, update, destroy); the profile needs only a login. Seed those modules with cancerbero `Section`s.
+- The god role and the users holding it are invisible to everyone else; only god assigns it. You cannot deactivate, delete or demote yourself. A role with users cannot be deleted. Saving discards the cached menus.
+- Pages print no record value: Vue loads `.../{id}/detail` as JSON, so `{{ }}` in a name round-trips. Keep it that way in any form you add.
+- Texts are Spanish; the layout is `ADMIN_LAYOUT` (default `layouts.app`).
 
 ## Coming from PHP
 
