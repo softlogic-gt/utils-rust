@@ -125,5 +125,5 @@ The routes are `/catalogs/users`, `/catalogs/roles` (the nine routes of a CRUD w
 | `UsersController`, `RolesController`, `ProfileController`, their Vue views | feature `admin`, see [Administration screens](#administration-screens-feature-admin) |
 | `GodMW` (`god` middleware alias) | dropped: a route that only god may open is a permission only the god role holds (`Acl::requires(..)`), and a handler asks `Cancerbero::<User>::is_god` |
 | `InputField.vue` | dropped: no screen uses it |
-| `make:csgtci`, `make:csgtdocker`, `make:csgtdocs`, `make:csgtutils` | planned in `app-template/` (phase 8) |
+| `make:csgtci`, `make:csgtdocker`, `make:csgtdocs`, `make:csgtutils` | moved to `app-template/` (phase 8), as files instead of generators: `.github/workflows/ci.yml`, `Dockerfile` and `compose.yaml`, `README.md` and `AGENTS.md`, and the wired app itself ([ADR 0002](../app-template/docs/decisions/0002-wire-the-csgt-packages.md), [ADR 0003](../app-template/docs/decisions/0003-docker-image.md)) |
 | `UtilsServiceProvider`, `Utils` facade and alias | dropped: a plain crate needs no provider; the functions are free functions |

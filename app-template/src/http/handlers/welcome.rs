@@ -1,10 +1,6 @@
 use laravel::prelude::*;
-use laravel::view::View;
 
-/// Guest landing page: the layout gets no `user` and an empty menu.
-pub async fn show() -> View {
-    view(
-        "welcome",
-        data! { laravel_version => laravel::VERSION, menu => Vec::<String>::new() },
-    )
+/// The app has no public landing page: guests are sent to the login screen by `/home`.
+pub async fn show() -> Redirect {
+    Redirect::to("/home")
 }

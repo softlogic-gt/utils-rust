@@ -10,9 +10,21 @@ fn app_named_after_the_payload() -> Application {
     app::testing::configure().with_env("APP_NAME", PAYLOAD).create()
 }
 
+/// The home page, as the seeded god user sees it.
+async fn home(app: &Application) -> laravel::testing::TestResponse {
+    let god = app::models::User::query()
+        .filter(app::models::User::email.eq(app::testing::GOD_EMAIL))
+        .first()
+        .await
+        .unwrap()
+        .expect("the god user is seeded");
+
+    app.get("/home").acting_as(&god).await
+}
+
 #[laravel::test(app = app_named_after_the_payload)]
 async fn printed_values_never_reach_vue_as_interpolations(app: Application) {
-    let response = app.get("/").await;
+    let response = home(&app).await;
     let html = response.text();
 
     assert!(!html.contains("{{"), "a printed value kept its Vue delimiter:\n{html}");
@@ -20,7 +32,7 @@ async fn printed_values_never_reach_vue_as_interpolations(app: Application) {
 
 #[laravel::test(app = app_named_after_the_payload)]
 async fn neutralised_values_stay_readable(app: Application) {
-    let response = app.get("/").await;
+    let response = home(&app).await;
     let text = response.text().replace(ZERO_WIDTH_SPACE, "");
 
     assert!(text.contains("<h1 class=\"h4\">{{ 1+1 }} {{ constructor.constructor(&#039;alert(1)&#039;)() }}</h1>"));
